@@ -50,71 +50,71 @@ class Potter:
         
         if self.hermione == True:
             if self.health == 0:
-                fp= r"final_proj_images\hermione_hurt"+f"({pose}).png"
+                fp= r"final_proj_images/hermione_hurt"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3) #makes smaller
                 
             elif shoot == True:
-                fp= r"final_proj_images\hspell"+f"({pose}).png"
+                fp= r"final_proj_images/hspell"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3) #makes smaller
                 
             elif hurt == True:
-                fp= r"final_proj_images\hermione_hurt"+f"({pose}).png"
+                fp= r"final_proj_images/hermione_hurt"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3)
                 
             else:
-                fp= r"final_proj_images\hermione"+f"({pose}).png"
+                fp= r"final_proj_images/hermione"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3) #makes smaller
             
         elif self.ron == True:
             if self.health == 0:
-                fp= r"final_proj_images\ron_hurt"+f"({pose}).png"
+                fp= r"final_proj_images/ron_hurt"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3) #makes smaller
                 
             elif shoot == True:
-                fp= r"final_proj_images\rspell"+f"({pose}).png"
+                fp= r"final_proj_images/rspell"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3) #makes smaller
                 
             elif hurt == True:
-                fp= r"final_proj_images\ron_hurt"+f"({pose}).png"
+                fp= r"final_proj_images/ron_hurt"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3)
                 
             else:
-                fp= r"final_proj_images\ron"+f"({pose}).png"
+                fp= r"final_proj_images/ron"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3) #makes smaller
                 
         elif self.harry == True:
             if self.health == 0:
-                fp= r"final_proj_images\potter_dead"+f"({pose}).png"
+                fp= r"final_proj_images/potter_dead"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3) #makes smaller
                 
             elif shoot == True:
-                fp= r"final_proj_images\spell"+f"({pose}).png"
+                fp= r"final_proj_images/spell"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3) #makes smaller
                 
             elif hurt == True:
-                fp= r"final_proj_images\potter_hurt"+f"({pose}).png"
+                fp= r"final_proj_images/potter_hurt"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3)
                 
             else:
-                fp= r"final_proj_images\potter"+f"({pose}).png"
+                fp= r"final_proj_images/potter"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp) 
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.8) #makes smaller
         
     def draw(self, screen): #blits to screen
         screen.blit(self.pimage, self.rect) #blits onto screen
         if self.sheild == True:
-            sheild_fp= r"final_proj_images\sheild2.png"
+            sheild_fp= r"final_proj_images/sheild2.png"
             simage = pygame.image.load(sheild_fp) 
             simage = pygame.transform.rotozoom(simage, 0, 0.2)
             sheild_rect = pygame.Rect(self.x -50,self.y-50, 50,50)

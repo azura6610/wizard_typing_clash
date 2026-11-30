@@ -37,7 +37,7 @@ def make_noise(file = 'bonk.mp3'): #uses the mixer from pygame to play sound whe
     bonk_sound.play()
     
 def make_heart():
-    heart_fp = r"final_proj_images\full_heart.png"
+    heart_fp = r"final_proj_images/full_heart.png"
     heart = pygame.image.load(heart_fp)
     heart = pygame.transform.rotozoom(heart, 0, 0.03)
     return heart

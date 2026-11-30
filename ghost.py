@@ -58,13 +58,13 @@ class Ghost:
         
     def updateImage(self, pose = 1, dead = False):
         if dead == False:
-            fp= r"final_proj_images\knight"+f"({pose}).png"
+            fp= r"final_proj_images/knight"+f"({pose}).png"
             self.pimage = pygame.image.load(fp)
             self.pimage = pygame.transform.flip(self.pimage, True, False)
             self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.35) #makes smaller
             
         else:
-            fp= r"final_proj_images\knight_hit"+f"({pose}).png"
+            fp= r"final_proj_images/knight_hit"+f"({pose}).png"
             self.pimage = pygame.image.load(fp)
             self.pimage = pygame.transform.flip(self.pimage, True, False)
             self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.3) #makes smaller
