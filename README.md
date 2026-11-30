@@ -15,7 +15,7 @@ A 4-level Harry Potter–themed typing combat game built in Python. Cast spells 
 - **Health:** If your health reaches `0`, it's **Game Over**.
 - **Run the Game:** Open `final_project.py` in **Thonny**.
 - **Change your Character:** Try typing different character **names**!
-- [Play Wizard Typing Clash in Your Browser](https://azura6610.github.io/wizard_typing_clash/)
+- [Play Wizard Typing Clash in Your Browser](https://azura6610.github.io/wizard_typing_clash/)  (Very slow currently)
 
 ### Level-by-Level Guide
 
