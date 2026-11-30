@@ -13,7 +13,8 @@ A 4-level Harry Potter–themed typing combat game built in Python. Cast spells 
 - **Cast Spells:** Type the spell prompts shown on screen using your keyboard (capitalization and spaces do not matter).
 - **Dismiss Instructions:** Press **Spacebar** to exit any level's *How to Play* screen.
 - **Health:** If your health reaches `0`, it's **Game Over**.
-- **Run the Game:** Open `final_project.py` in **Thonny**. 
+- **Run the Game:** Open `final_project.py` in **Thonny**.
+- **Change your Character:** Try typing different character **names**!
 
 ### Level-by-Level Guide
 
