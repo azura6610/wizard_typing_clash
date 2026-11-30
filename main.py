@@ -18,32 +18,47 @@ WIDTH = 22*TS #x goes from 0 to 1100
 HEIGHT = 12*TS #y goes from 0 to 600
 SIZE = (WIDTH, HEIGHT)
 
-#music needs to be initialized from pygame and will always play music in the background
+#initialize pygame and display canvas first for web compatibility
 pygame.init()
-pygame.mixer.init()
-pygame.mixer.music.load("Harry_Potter_-_Theme_Song_(mp3.pm).mp3")
-pygame.mixer.music.set_volume(1)
-pygame.mixer.music.play(-1)
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Wizard Typing Clash")
+
+#protect background music loading so browser audio locks don't crash startup
+try:
+    pygame.mixer.init()
+    pygame.mixer.music.load("Harry_Potter_-_Theme_Song_(mp3.pm).mp3")
+    pygame.mixer.music.set_volume(1)
+    pygame.mixer.music.play(-1)
+except Exception as audio_err:
+    print("Audio warning:", audio_err)
 
 async def main():
+    print("Starting Wizard Typing Clash main loop...")
     inloop = True #overall game loop so can replay when die or finish
 
     while inloop:
         
         for e in pygame.event.get():
             if e.type == pygame.QUIT:
-                inloop = False #exits game and playing loop
+                inloop = False
                 
         if not inloop:
             break
-                
-        screen = pygame.display.set_mode((WIDTH, HEIGHT)) #start with black screen
 
         level = 1 #level starts at one (1-4)
 
+        print("Loading welcome and level 1 assets...")
         #initial background images for welcome screen/ multiple bc moves
-        welcome_fps = [r"project screens/welcome(1).jpg", r"project screens/welcome(2).jpg", r"project screens/welcome(3).jpg"]
-        welcome_images = [final_helpers.background(welcome_fps[0], 0.4), final_helpers.background(welcome_fps[1], 0.4), final_helpers.background(welcome_fps[2], 0.4)]
+        welcome_fps = [
+            "project screens/welcome(1).jpg",
+            "project screens/welcome(2).jpg",
+            "project screens/welcome(3).jpg"
+        ]
+        welcome_images = [
+            final_helpers.background(welcome_fps[0], 0.4),
+            final_helpers.background(welcome_fps[1], 0.4),
+            final_helpers.background(welcome_fps[2], 0.4)
+        ]
         
         info_image, levelup_images, level_screen = final_helpers.load_level_assets(level)
 
@@ -133,6 +148,7 @@ async def main():
         
         health_spell = "reparo"
 
+        print("Entering welcome screen...")
         #game loop 
         while playing:
                     

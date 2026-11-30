@@ -50,17 +50,17 @@ class Snake:
         
     def updateImage(self, pose = 1, attack = False, hurt = False):
         if hurt == True:
-            fp= r"C:\Users\m296240\Documents\EW200_AY27\Final project\final_proj_images\snake_hurt"+f"({pose}).png"
+            fp= r"final_proj_images\snake_hurt"+f"({pose}).png"
             self.pimage = pygame.image.load(fp) 
             self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.4)  #makes smaller
             
         elif attack == True:
-            fp= r"C:\Users\m296240\Documents\EW200_AY27\Final project\final_proj_images\snake_attack"+f"({pose}).png"
+            fp= r"final_proj_images\snake_attack"+f"({pose}).png"
             self.pimage = pygame.image.load(fp) 
             self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.5) #makes smaller
         
         else:
-            fp= r"C:\Users\m296240\Documents\EW200_AY27\Final project\final_proj_images\snake"+f"({pose}).png"
+            fp= r"final_proj_images\snake"+f"({pose}).png"
             self.pimage = pygame.image.load(fp) 
             self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.5) #makes smaller
 

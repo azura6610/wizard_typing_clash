@@ -52,25 +52,25 @@ class Dementor: #similar to ghost.py
         #these have to flip images depending on hwere they spawn so they always face harry. i looked up the .flip() func for this
         if self.x > 240:
             if dead == False:
-                fp= r"C:\Users\m296240\Documents\EW200_AY27\Final project\final_proj_images\dement"+f"({pose}).png"
+                fp= r"final_proj_images\dement"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp)
                 #self.pimage = pygame.transform.flip(self.pimage, False, False)
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.2) #makes smaller
                 
             else:
-                fp= r"C:\Users\m296240\Documents\EW200_AY27\Final project\final_proj_images\dement_hurt"+f"({pose}).png"
+                fp= r"final_proj_images\dement_hurt"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp)
                 #self.pimage = pygame.transform.flip(self.pimage, False, False)
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.2) #makes smaller
         else:
             if dead == False:
-                fp= r"C:\Users\m296240\Documents\EW200_AY27\Final project\final_proj_images\dement"+f"({pose}).png"
+                fp= r"final_proj_images\dement"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp)
                 self.pimage = pygame.transform.flip(self.pimage, True, False)
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.2) #makes smaller
                 
             else:
-                fp= r"C:\Users\m296240\Documents\EW200_AY27\Final project\final_proj_images\dement_hurt"+f"({pose}).png"
+                fp= r"final_proj_images\dement_hurt"+f"({pose}).png"
                 self.pimage = pygame.image.load(fp)
                 self.pimage = pygame.transform.flip(self.pimage, True, False)
                 self.pimage = pygame.transform.rotozoom(self.pimage, 0, 0.2) #makes smaller
