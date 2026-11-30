@@ -87,20 +87,17 @@ async def main():
             heart = final_helpers.make_heart()
             vold_hearts.append(heart)
         
-        #this is just to put in the events to make random
-        rand_time = random.randint(4,7)
-        rand_time2 = random.randint(1000,2000)
-        
-        #one for each level
-        SPAWN_GHOST_EVENT = pygame.USEREVENT + 1
-        SNAKE_ATTACK_EVENT = pygame.USEREVENT + 2
-        SPAWN_DEMENT_EVENT = pygame.USEREVENT + 3
-        VOLD_ATTACK_EVENT = pygame.USEREVENT + 4
-        
-        pygame.time.set_timer(SPAWN_GHOST_EVENT, rand_time*1000)
-        pygame.time.set_timer(SNAKE_ATTACK_EVENT, 10000)
-        pygame.time.set_timer(SPAWN_DEMENT_EVENT, rand_time2)
-        pygame.time.set_timer(VOLD_ATTACK_EVENT, 7000)
+        #tick-based timers (replaces pygame.time.set_timer for browser compatibility)
+        ghost_interval = random.randint(4, 7) * 1000
+        snake_interval = 10000
+        dement_interval = random.randint(1000, 2000)
+        vold_interval = 7000
+
+        now = pygame.time.get_ticks()
+        last_ghost_spawn = now
+        last_snake_attack = now
+        last_dement_spawn = now
+        last_vold_attack = now
         
         #text input
         text = ""
@@ -184,6 +181,12 @@ async def main():
                     if e.type == pygame.KEYDOWN:
                         if e.key == pygame.K_SPACE:
                             info_screen = False
+                            #reset enemy timers right when gameplay starts
+                            reset_now = pygame.time.get_ticks()
+                            last_ghost_spawn = reset_now
+                            last_snake_attack = reset_now
+                            last_dement_spawn = reset_now
+                            last_vold_attack = reset_now
                 
                 screen.blit(info_image, (0,0))
                 pygame.display.flip()
@@ -227,7 +230,55 @@ async def main():
                     countdown_text = "Protego: READY!"
                     text_color = (50, 220, 50) 
                 final_helpers.write_message(screen, countdown_text, WIDTH // 2, 2*TS, 30, text_color)
+            
+            #check tick-based spawning and attack timers
+            now = pygame.time.get_ticks()
+
+            if level == 1 and ghosts_spawned < num_ghosts and now - last_ghost_spawn >= ghost_interval:
+                randspell = random.randint(1, 10)
+                ghost = Ghost(spell_num=randspell)
+                ghosts.append(ghost)
+                ghosts_spawned += 1
+                last_ghost_spawn = now
+
+            if level == 2 and now - last_snake_attack >= snake_interval:
+                final_helpers.make_noise('snake_hiss.mp3')
+                snake.attack()
+                harry.hurt()
+                harry.health -= 1
+                score -= 100
+                last_snake_attack = now
+
+            if level == 4 and now - last_vold_attack >= vold_interval:
+                final_helpers.make_noise('avada.mp3')
+                voldemort.attack()
+                if harry.sheild == False:
+                    harry.hurt()
+                    harry.health -= 1
+                    score -= 100
+                else:
+                    voldemort.hurt()
+                last_vold_attack = now
+
+            if level == 3 and dements_spawned < 10 and now - last_dement_spawn >= dement_interval:
+                randlocationx = random.randint(50, 1100)
+                randlocationy = random.randint(100, 400)
+                randlocdetermine = random.randint(1, 2)
+                randlocdetermine2 = random.randint(1, 6)
+                randspeed = random.randint(2, 5)
                 
+                if randlocdetermine2 == 1:
+                    dement = Dementor(-200, randlocationy, randspeed)
+                else:
+                    if randlocdetermine == 1:
+                        dement = Dementor(randlocationx, -200, randspeed)
+                    else: 
+                        dement = Dementor(1100, randlocationy, randspeed)
+                
+                dements.append(dement)
+                dements_spawned += 1
+                last_dement_spawn = now
+
             events = pygame.event.get()
             
             for e in events:
@@ -235,51 +286,6 @@ async def main():
                     print('Exiting')
                     playing = False
                     inloop = False
-                    
-                if e.type == SPAWN_GHOST_EVENT:
-                    if level == 1 and ghosts_spawned < num_ghosts:
-                        randspell = random.randint(1,10)
-                        ghost = Ghost(spell_num = randspell)
-                        ghosts.append(ghost)
-                        ghosts_spawned += 1
-                        
-                if e.type == SNAKE_ATTACK_EVENT:
-                    if level == 2:
-                        final_helpers.make_noise('snake_hiss.mp3')
-                        snake.attack()
-                        harry.hurt()
-                        harry.health -= 1
-                        score -= 100
-                        
-                if e.type == VOLD_ATTACK_EVENT:
-                    if level == 4:
-                        final_helpers.make_noise('avada.mp3')
-                        voldemort.attack()
-                        if harry.sheild == False:
-                            harry.hurt()
-                            harry.health -= 1
-                            score -= 100
-                        else:
-                            voldemort.hurt()
-                        
-                if e.type == SPAWN_DEMENT_EVENT:
-                    if level == 3 and dements_spawned < 10:
-                        randlocationx = random.randint(50,1100)
-                        randlocationy = random.randint(100,400)
-                        randlocdetermine = random.randint(1,2)
-                        randlocdetermine2 = random.randint(1,6)
-                        randspeed = random.randint(2,5)
-                        
-                        if randlocdetermine2 == 1:
-                            dement = Dementor(-200, randlocationy, randspeed)
-                        else:
-                            if randlocdetermine == 1:
-                                dement = Dementor(randlocationx, -200, randspeed)
-                            else: 
-                                dement = Dementor(1100, randlocationy, randspeed)
-                        
-                        dements.append(dement)
-                        dements_spawned += 1
                     
                 if e.type == pygame.KEYDOWN:
                     if e.key == pygame.K_1:
