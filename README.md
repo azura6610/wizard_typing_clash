@@ -45,24 +45,26 @@ A 4-level Harry Potter–themed typing combat game built in Python. Cast spells 
 - Defeat Voldemort before your health drops to `0` to win the game!
 ![Level 4 Gameplay Screenshot](level4.png)
 
-#### EW200 Elements Used
-- Keyboard King: Incorporate key press events in the game play (2)
-- Tiler: Use sprite tiles to create a continuous background or other graphic objects (2)
-- Sound Blaster: Use sound effects based on game events (2)
-- Level Up: Multiple game levels or increasing difficulty (4)
-- Healthy Eater: Collectible powerups provide health or other advantages (4)
-- Looking Weak: Indicate player status by changing graphics to show damage or other effects (4)
-- Points-R-Us: Track player score (2)
-- Over Achiever: Track high score between game plays (4)
-- Physical: Incorporate some type of physics (gravity, elastic collisions, etc.) (4)
-- Tricky Trig: Use trigonometry in a meaningful way, it’s more fun than it looks! (4)
-- Shooter: Use projectiles in the game play (2)
-- Terminator: NPC’s move in an intelligent way (track player, avoid obstacles, etc) (4)
-- Helping Hand: Help classmate(s) with their games, document with comments (+1 up to 5)
-- Textual: Use dynamically generated text (not a static graphic) (2)
-- Shifting Screens: Multiple screens (game play instructions, game over, etc) (2)
-- Tick Tock: Use time as a scoring mechanism or other game dynamic (2)
-- Fancy Fonts: Use a font you found online for your game (1)
-- The Walls Are Hard: Collisions constrain player movement (platforms, walls, etc) (4)
-- Muzak: Play continuous background music during the game (2)
-- Great Graphics: Change sprite images based on game dynamics (movement, health, etc) (3)
+#### EW200 Elements Used - GRADE OFF OF final_project.py
+- Keyboard King (2): typing for each level 
+- Tiler (2): Used tiles to size background/ make grid
+- Sound Blaster (2): sounds when change character/shoot/enemies attack
+- Level Up (4): levels 1-4 with increasing difficulty 
+- Healthy Eater (4): by typing reparo can regenerate health/ protego gives sheild
+- Looking Weak (4): players have animation for when hurt/ same with enemies
+- Points-R-Us(2): score in top left
+- Over Achiever(4): there is a file with a leaderboard and scores from past plays
+- Physical(4): dementors float down and towards player
+- Tricky Trig(4): used trig to make dementors always face harry and move at an angle towards him
+- Terminator(4): dementors/ghosts
+- Helping Hand(3): helped Lena, Lily, and others/ showed many comments on work
+- Textual(2): text changes with a countdown 
+- Shifting Screens(2): Have screens between levels/at game over/leaderboard
+- Tick Tock(2): used time for spawning enemies and for frames in animations and for powerup cooldowns
+- Fancy Fonts(1): Used the basic harry potter font
+- Muzak(2): Hedwig's theme plays in the background the whole time
+- Great Graphics(3): appears with main character and all enemies/ all have animations
+- Extra: tried to make a website where game can be played through the browser
+- Extra: easter egg where you can change character skins
+
+#### Note for grading- look at the final_project.py not main.py because main.py was altered to try to get the link to work and contains elements that are not only my own ####
