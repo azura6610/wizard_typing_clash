@@ -22,7 +22,7 @@ class Ghost:
         self.spell_speed = 250 #milisec per frame for the spell
         
         self.speed = 1.5
-        
+        #all possible ghost spells
         if spell_num == 1:
             self.spell = "expelliarmus"
         elif spell_num ==2:
@@ -47,7 +47,7 @@ class Ghost:
         self.done = False
         
     def update(self, screen):
-        
+        #makes she they stay in front of harry 
         if self.x >= 280:
             self.x -= self.speed
             self.rect.center= (self.x, self.y) #center of rect is new cords to ensure hit box is preserved

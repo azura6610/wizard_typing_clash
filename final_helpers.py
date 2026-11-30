@@ -49,7 +49,7 @@ def displayGameOver(screen, SIZE): #game over screen so can call at end of game
     screen.blit(bg)
     
 def get_level_background(level, screen, score): #works but makes game too slow
-    lvl_fp = f"background_lvl({level}).jpg"
+    lvl_fp = f"project screens/background_lvl({level}).jpg"
     level_screen = background(lvl_fp, 1.1)
     screen.blit(level_screen, (0,0))
     write_message(screen, f"Level {level}", 50, 20, 40, (218, 165, 32)) 
@@ -66,11 +66,11 @@ def get_level_background(level, screen, score): #works but makes game too slow
             
     write_message(screen, f"Press 1 for How to Play!", 550, 580, 30, (218, 165, 32))
     
-def load_level_assets(current_level):
-    info_img =background(f"{current_level}info.jpg", 0.39)
+def load_level_assets(current_level): #made this to condense code at the bottom bc was crowded in main 
+    info_img =background(f"project screens/{current_level}info.jpg", 0.39)
     info_img = pygame.transform.scale(info_img, (WIDTH, HEIGHT))
 
-    lvl_up = [background(f"{current_level}levelup_screen({i}).jpg", 0.4) for i in (1, 2, 3)]
-    lvl_bg = background(f"background_lvl({current_level}).jpg", 1.1)
+    lvl_up = [background(f"project screens/{current_level}levelup_screen({i}).jpg", 0.4) for i in (1, 2, 3)]
+    lvl_bg = background(f"project screens/background_lvl({current_level}).jpg", 1.1)
 
     return info_img, lvl_up, lvl_bg #if have 3 vars like a,b,c =method() will assign them respectively

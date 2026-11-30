@@ -2,7 +2,7 @@ import pygame
 import final_helpers
 from math import radians, sin, cos, atan2
 
-class Dementor:
+class Dementor: #similar to ghost.py
     def __init__(self, x = 1200, y = 405, speed = 2):
         self.x = x
         self.y = y
@@ -48,6 +48,8 @@ class Dementor:
             
         
     def updateImage(self, pose = 1, dead = False):
+        
+        #these have to flip images depending on hwere they spawn so they always face harry. i looked up the .flip() func for this
         if self.x > 240:
             if dead == False:
                 fp= r"C:\Users\m296240\Documents\EW200_AY27\Final project\final_proj_images\dement"+f"({pose}).png"
@@ -77,7 +79,7 @@ class Dementor:
         screen.blit(self.pimage, self.rect) #blits onto screen
         
         
-    def idle(self): #animation where all the different potter pngs are cycled through
+    def idle(self): #animation where all the different  pngs are cycled through
         current_tick = pygame.time.get_ticks() #looked this up but gets current tick/ simiulates current time
         
         if self.dead:

@@ -1,5 +1,5 @@
 import pygame
-
+import final_helpers
 class Potter:
     def __init__(self, x = 200, y = 405):
         self.x = x
@@ -46,7 +46,7 @@ class Potter:
 
         
     def updateImage(self, pose = 1, shoot = False, hurt = False):
-        
+        #this controls the image so if they are hurt or not or attcking and what character/ lots of booleans
         
         if self.hermione == True:
             if self.health == 0:
@@ -122,7 +122,7 @@ class Potter:
         
     def idle(self): #animation where all the different potter pngs are cycled through
         current_tick = pygame.time.get_ticks() #looked this up but gets current tick/ simiulates current time
-        
+        #same idle just change depending on what action is taken 
         if self.shooting:
             if current_tick - self.spell_timer >= self.spell_speed:
                 self.spell_frame += 1
@@ -171,6 +171,7 @@ class Potter:
         self.spell_frame = 1
         self.spell_timer = pygame.time.get_ticks()
         self.updateImage(self.spell_frame, True)
+        final_helpers.make_noise("expelliarmus_wand.mp3")
         
     def hurt(self):
         self.hurting = True

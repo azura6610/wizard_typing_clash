@@ -1,7 +1,7 @@
 import pygame
 import final_helpers
 
-class Voldemort:
+class Voldemort: #see snake py for more details because very similar
     def __init__(self, x = 800, y = 380):
         self.x = x
         self.y = y
@@ -32,6 +32,7 @@ class Voldemort:
         self.done = False
         
     def update(self, screen):
+        #all spells needed to kill him
         if self.health == 6:
             self.spell = "finite incantatem"
         if self.health == 5:
@@ -53,6 +54,7 @@ class Voldemort:
 
         
     def updateImage(self, pose = 1, attack = False, hurt = False):
+        #different states to diversify animation
         if hurt == True:
             fp= r"C:\Users\m296240\Documents\EW200_AY27\Final project\final_proj_images\vold_hurt"+f"({pose}).png"
             self.pimage = pygame.image.load(fp) 
@@ -76,7 +78,7 @@ class Voldemort:
         
     def idle(self): #animation where all the different potter pngs are cycled through
         current_tick = pygame.time.get_ticks() #looked this up but gets current tick/ simiulates current time
-        
+        #all idle animation based on ticks is controled here so goes through each frame breifly
         if self.attacking:
             if current_tick - self.attack_timer >= self.attack_speed:
                 self.attack_frame += 1

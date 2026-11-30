@@ -70,9 +70,9 @@ class Snake:
         screen.blit(self.pimage, self.rect) #blits onto screen
         
         
-    def idle(self): #animation where all the different potter pngs are cycled through
+    def idle(self): #animation where all the different pngs are cycled through
         current_tick = pygame.time.get_ticks() #looked this up but gets current tick/ simiulates current time
-        
+        #when attcks use dif images 
         if self.attacking:
             if current_tick - self.attack_timer >= self.attack_speed:
                 self.attack_frame += 1
