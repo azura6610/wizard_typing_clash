@@ -45,7 +45,7 @@ A 4-level Harry Potter–themed typing combat game built in Python. Cast spells 
 - Defeat Voldemort before your health drops to `0` to win the game!
 ![Level 4 Gameplay Screenshot](level4.png)
 
-#### EW200 Elements Used - GRADE OFF OF final_project.py
+#### EW200 Elements Used - GRADE OFF OF final_project.py - Total: 55
 - Keyboard King (2): typing for each level 
 - Tiler (2): Used tiles to size background/ make grid
 - Sound Blaster (2): sounds when change character/shoot/enemies attack
