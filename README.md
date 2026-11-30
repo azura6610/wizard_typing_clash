@@ -5,7 +5,7 @@ Markdown
 A 4-level Harry Potter–themed typing combat game built in Python. Cast spells by typing the incantations that appear on screen to fend off ghosts, battle the Basilisk, banish Dementors, and defeat Voldemort in a final wizard duel.
 
 ## Screenshot
-![Gameplay Screenshot](introscreen.png)
+![Gameplay Screenshot](gameintro.png)
 
 ## How to Play
 
