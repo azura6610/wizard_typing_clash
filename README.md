@@ -67,4 +67,4 @@ A 4-level Harry Potter–themed typing combat game built in Python. Cast spells 
 - Extra: tried to make a website where game can be played through the browser
 - Extra: easter egg where you can change character skins
 
-#### Note for grading- look at the final_project.py not main.py because main.py was altered to try to get the link to work and contains elements that are not only my own ####
+#### Note for grading- look at the final_project.py not main.py because main.py was altered to try to get the web game link to work ####
